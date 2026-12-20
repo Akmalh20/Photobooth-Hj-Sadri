@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Majlis Makan High-Tea Family Hj. Mohd Sadri — Photobooth</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts dengan fallback sistem yang selamat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. ASAS, PEMBOLEH UBAH WARNA & ZERO-SCROLL 100dvh
+       ===================================================================== */
+    :root {
+      --denim-dark: #142842;
+      --denim: #1e3a5f;
+      --denim-mid: #284b7a;
+      --ivory: #fbf7f0;
+      --choco: #8f6548;
+      --choco-dark: #6f4c34;
+      --gold: #c8a252;
+      --gold-bright: #e5c77a;
+      --gold-pale: #fff2c4;
+      --emerald-dark: #06261c;
+      --emerald: #0b3d2e;
+      --ruby-dark: #3a0913;
+      --ruby: #591122;
+      --font-script: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive, serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: var(--denim-dark);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      touch-action: manipulation;
+    }
+
+    button, label, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #appRoot {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Mod fokus skrin penuh berasaskan CSS untuk iOS / iPadOS */
+    .ios-focus-mode {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      width: 100vw !important;
+      overflow: hidden !important;
+    }
+
+    /* =====================================================================
+       2. TEKSTUR LATAR DENIM & 3 TEMA CORAK BINGKAI
+       ===================================================================== */
+    .bg-denim-twill {
+      background-color: var(--denim);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.11) 0px,
+          rgba(0, 0, 0, 0.11) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 20% 15%, rgba(84, 130, 186, 0.34), transparent 55%),
+        linear-gradient(160deg, #183254 0%, #244570 52%, #132742 100%);
+    }
+
+    /* Tema 1: Zamrud Emas */
+    .theme-zamrud {
+      background-color: var(--emerald);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(229, 199, 122, 0.08) 0px, rgba(229, 199, 122, 0.08) 1px, transparent 1px, transparent 12px),
+        repeating-linear-gradient(-45deg, rgba(229, 199, 122, 0.055) 0px, rgba(229, 199, 122, 0.055) 1px, transparent 1px, transparent 12px),
+        linear-gradient(180deg, #06261c 0%, #0b3d2e 50%, #052118 100%);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 0 0 1.5px rgba(229, 199, 122, 0.38);
+    }
+
+    /* Tema 2: Corak Denim */
+    .theme-denim {
+      background-color: var(--denim);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, #162e4d 0%, #244570 50%, #142842 100%);
+      border-color: #d9b970;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 0 0 1.5px rgba(251, 247, 240, 0.32);
+    }
+    .theme-denim .frame-inner-border {
+      border-style: dashed !important;
+      border-color: rgba(229, 199, 122, 0.85) !important;
+    }
+
+    /* Tema 3: Delima Warisan */
+    .theme-delima {
+      background-color: var(--ruby);
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(229, 199, 122, 0.085) 0px, rgba(229, 199, 122, 0.085) 1px, transparent 1px, transparent 10px),
+        radial-gradient(circle at center, rgba(145, 30, 52, 0.45), transparent 72%),
+        linear-gradient(180deg, #3a0913 0%, #591122 50%, #340811 100%);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 0 1.5px rgba(229, 199, 122, 0.36);
+    }
+
+    /* =====================================================================
+       3. HALAMAN UTAMA (#landingPage)
+       ===================================================================== */
+    #landingPage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) 10px;
+    }
+
+    .stitch-line {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      pointer-events: none;
+    }
+    .stitch-left { left: 8px; border-left: 2px dashed rgba(229, 199, 122, 0.45); }
+    .stitch-right { right: 8px; border-right: 2px dashed rgba(229, 199, 122, 0.45); }
+
+    .floral-corner {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.96;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
+    .floral-tr { top: -6px; right: -6px; width: clamp(92px, 24vw, 158px); height: auto; }
+    .floral-bl { bottom: -6px; left: -6px; width: clamp(92px, 24vw, 158px); height: auto; }
+    .ribbon-tl { top: -2px; left: -2px; width: clamp(72px, 18vw, 118px); height: auto; }
+
+    .invitation-card {
+      position: relative;
+      z-index: 10;
+      width: calc(100% - 16px);
+      max-width: 452px;
+      max-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      color: var(--denim);
+      background-color: var(--ivory);
+      border-radius: 28px;
+      padding: clamp(14px, 2.8dvh, 28px) clamp(14px, 4vw, 28px);
+      gap: clamp(5px, 1.2dvh, 11px);
+      box-shadow:
+        0 20px 44px rgba(7, 18, 34, 0.56),
+        inset 0 0 0 2px var(--gold),
+        inset 0 0 0 5px var(--ivory),
+        inset 0 0 0 6.5px rgba(200, 162, 82, 0.72);
+    }
+
+    .inv-script-sm {
+      font-family: var(--font-script);
+      font-size: clamp(24px, 4.4dvh, 38px);
+      line-height: 1;
+      margin: 0;
+      color: var(--denim);
+    }
+
+    .inv-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 68%;
+      margin: 2px auto;
+    }
+    .inv-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .inv-divider span.star {
+      color: var(--gold);
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .inv-tracked {
+      font-family: var(--font-serif);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      font-size: clamp(10px, 1.55dvh, 13px);
+      margin: 0;
+      color: var(--denim);
+    }
+
+    .inv-hero-title {
+      font-family: var(--font-script);
+      font-size: clamp(48px, 9.2dvh, 76px);
+      line-height: 1.02;
+      margin: 0;
+      color: var(--denim);
+      text-shadow: 0 2px 0 rgba(200, 162, 82, 0.55);
+    }
+
+    .inv-ribbon-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px 0;
+    }
+
+    .inv-ribbon {
+      background: linear-gradient(135deg, var(--choco-dark), var(--choco), var(--choco-dark));
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      font-size: clamp(11px, 1.75dvh, 14px);
+      padding: 3px clamp(18px, 4.5vw, 30px);
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 3px 8px rgba(111, 76, 52, 0.35);
+    }
+
+    .inv-family-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: #162b47;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      font-size: clamp(20px, 3.6dvh, 30px);
+      margin: 2px 0 0;
+    }
+
+    .inv-details {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      font-size: clamp(9.5px, 1.45dvh, 12px);
+      font-weight: 600;
+      color: var(--denim);
+      line-height: 1.3;
+    }
+    .inv-detail-col {
+      padding: 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .inv-detail-col + .inv-detail-col {
+      border-left: 1px solid rgba(200, 162, 82, 0.55);
+    }
+    .inv-detail-label {
+      color: var(--choco-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: clamp(8.5px, 1.2dvh, 10px);
+      margin-bottom: 1px;
+    }
+
+    .inv-dress-box {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 162, 82, 0.75);
+      background-color: rgba(242, 235, 224, 0.92);
+      padding: clamp(6px, 1.2dvh, 10px) 10px;
+    }
+    .inv-dress-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(11px, 1.8dvh, 14.5px);
+      color: var(--denim);
+      margin: 0;
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .swatch {
+      width: clamp(20px, 3dvh, 26px);
+      height: clamp(20px, 3dvh, 26px);
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-start-booth {
+      width: 100%;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: clamp(9px, 1.6dvh, 13px) 18px;
+      font-size: clamp(14px, 2.2dvh, 17px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold-pale);
+      background: linear-gradient(90deg, #1a3558 0%, #284b7a 50%, #1a3558 100%);
+      box-shadow: 0 8px 20px rgba(22, 46, 77, 0.42);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-start-booth:active {
+      transform: scale(0.97);
+    }
+
+    /* =====================================================================
+       4. PAPARAN PHOTOBOOTH (#boothPage) — 4-BAND FLEX SHELL
+       ===================================================================== */
+    #boothPage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+
+    /* Band 1: Header Atas */
+    #boothHeader {
+      flex: 0 0 auto;
+      width: 100%;
+      min-height: 38px;
+      background: rgba(19, 38, 63, 0.94);
+      border-bottom: 1px solid rgba(200, 162, 82, 0.42);
+      padding: max(4px, env(safe-area-inset-top)) 8px 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hdr-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hdr-btn.gold {
+      border-color: rgba(200, 162, 82, 0.6);
+      background: rgba(200, 162, 82, 0.24);
+      color: var(--gold-bright);
+    }
+    .hdr-btn:active { transform: scale(0.95); }
+
+    .hdr-title {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-size: clamp(12px, 3.2vw, 15px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+      padding: 0 4px;
+    }
+
+    /* Band 2: Pilihan Mod & Tema */
+    #selectorBar {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .selector-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .mode-btn, .theme-btn {
+      padding: 5px 4px;
+      border-radius: 9px;
+      font-size: clamp(10px, 2.7vw, 11.5px);
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-btn:active, .theme-btn:active { transform: scale(0.96); }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #c8a252, #e5c77a);
+      color: #14263f;
+      border-color: var(--gold-pale);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .theme-btn.active {
+      background: rgba(200, 162, 82, 0.32);
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    /* Band 3: Pentas berpusat + #frameCluster */
+    #stage {
+      position: relative;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+    }
+
+    #frameCluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    #photoFrame {
+      position: relative;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 6px;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kerawang {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      color: rgba(229, 199, 122, 0.92);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .kerawang-tl { top: 2px; left: 2px; }
+    .kerawang-tr { top: 2px; right: 2px; transform: rotate(90deg); }
+    .kerawang-bl { bottom: 2px; left: 2px; transform: rotate(-90deg); }
+    .kerawang-br { bottom: 2px; right: 2px; transform: rotate(180deg); }
+
+    .frame-inner-border {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(229, 199, 122, 0.58);
+      border-radius: 9px;
+      padding: 5px 6px;
+      overflow: hidden;
+    }
+
+    #frameHeaderText {
+      flex: 0 0 auto;
+      text-align: center;
+      line-height: 1.18;
+      margin-bottom: 4px;
+    }
+    .frame-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-size: clamp(10px, 1.95vh, 16px);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .frame-subtitle {
+      font-family: var(--font-script);
+      color: #faf3e0;
+      font-size: clamp(9.5px, 1.7vh, 14.5px);
+      line-height: 1.14;
+      margin: 1px 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    #slotsContainer {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #slotsGrid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .slot-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1.5px solid #d4af37;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #0e1a2b;
+      margin: 0 auto;
+    }
+    .slot-media.clickable { cursor: pointer; }
+    .slot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-num-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 12;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(22, 46, 77, 0.88);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .slot-retake-pill {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      z-index: 12;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.68);
+      color: var(--ivory);
+      font-size: 8.5px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .slot-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250, 243, 224, 0.72);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      gap: 2px;
+    }
+
+    .slot-sim-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      background: linear-gradient(135deg, #1a3960, #284b7a, #162b47);
+      animation: simGlow 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes simGlow {
+      from { filter: brightness(0.95); }
+      to { filter: brightness(1.08); }
+    }
+
+    #frameFooterText {
+      flex: 0 0 auto;
+      text-align: center;
+      margin-top: 4px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(229, 199, 122, 0.34);
+    }
+    .frame-footer-line {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: clamp(7.5px, 1.25vh, 11px);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Butang utama betul-betul di bawah #photoFrame */
+    #framePrimaryCta {
+      margin-top: 8px;
+      width: 100%;
+      min-width: 220px;
+      max-width: 360px;
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--gold-pale);
+      background: linear-gradient(90deg, #c8a252 0%, #f4d786 50%, #c8a252 100%);
+      color: #14263f;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+    #framePrimaryCta:active { transform: scale(0.97); }
+
+    /* Bar kawalan sekunder tepat di bawah butang utama */
+    #frameSecondaryControls {
+      margin-top: 6px;
+      width: 100%;
+      max-width: 440px;
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sec-btn {
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .sec-btn:active { transform: scale(0.95); }
+    .sec-btn.gold {
+      border-color: rgba(229, 199, 122, 0.6);
+      color: var(--gold-bright);
+    }
+    .sec-btn.danger {
+      background: rgba(127, 29, 29, 0.65);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fee2e2;
+    }
+
+    /* =====================================================================
+       5. ANTI-SKRIN PENUH VIDEO (iOS SAFARI & ANDROID CHROME)
+       ===================================================================== */
+    #cameraPark {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 2px;
+      height: 2px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #liveCameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      background-color: #0e1a2b;
+    }
+    #liveCameraVideo.mirrored {
+      transform: scaleX(-1);
+    }
+
+    video::-webkit-media-controls,
+    video::-webkit-media-controls-panel,
+    video::-webkit-media-controls-play-button,
+    video::-webkit-media-controls-start-playback-button,
+    video::-webkit-media-controls-fullscreen-button,
+    video::-webkit-media-controls-overlay-play-button,
+    video::-webkit-media-controls-enclosure {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      -webkit-appearance: none !important;
+    }
+
+    /* =====================================================================
+       6. ANIMASI & KILAUAN EMAS
+       ===================================================================== */
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #c8a252 0%, #fff3c7 32%, #d4af37 55%, #fff5d4 78%, #b88936 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 4s linear infinite;
+    }
+    .gold-btn-shimmer {
+      background: linear-gradient(90deg, #c8a252 0%, #f8e29e 35%, #d4af37 65%, #f8e29e 100%) !important;
+      background-size: 200% auto !important;
+      animation: goldShimmer 3.2s linear infinite;
+    }
+
+    @keyframes activePulse {
+      0%, 100% { border-color: #e5c77a; box-shadow: 0 0 0 1px rgba(229, 199, 122, 0.35); }
+      50% { border-color: #fff3c7; box-shadow: 0 0 10px rgba(229, 199, 122, 0.65); }
+    }
+    .slot-active-pulse {
+      animation: activePulse 1.8s ease-in-out infinite;
+    }
+
+    .slot-countdown {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.38);
+      pointer-events: none;
+    }
+    .countdown-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(34px, 7vh, 64px);
+      color: var(--gold-bright);
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+      animation: popNum 0.65s ease-out forwards;
+    }
+    @keyframes popNum {
+      0% { transform: scale(0.45); opacity: 0; }
+      35% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.94; }
+    }
+
+    .slot-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .flash-active {
+      animation: shutterFlash 0.3s ease-out forwards;
+    }
+    @keyframes shutterFlash {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    #floatingToast {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 32, 53, 0.95);
+      border: 1px solid rgba(229, 199, 122, 0.78);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       7. MODAL UMUM (UPLOAD BERNOMBOR & SIMPAN PNG HD)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 12, 24, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+      background: #162b47;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 12px;
+      color: var(--ivory);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      gap: 8px;
+    }
+
+    .modal-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16.5px;
+      color: var(--gold-bright);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .modal-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(229, 199, 122, 0.6);
+      background: rgba(200, 162, 82, 0.18);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+    .status-pill.complete {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    #gallerySlotsPreview {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: 6px;
+      align-content: center;
+      justify-items: center;
+      padding: 4px 2px;
+      overflow: hidden;
+    }
+
+    .g-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 145px;
+      border-radius: 10px;
+      border: 2px dashed rgba(229, 199, 122, 0.58);
+      background: rgba(10, 22, 38, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+      text-align: center;
+    }
+    .g-slot.filled {
+      border-style: solid;
+      border-color: var(--gold-bright);
+      padding: 0;
+    }
+    .g-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .g-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 5;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #14263f;
+      border: 1.5px solid #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .g-clear {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 6;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .g-replace-pill {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      z-index: 5;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .g-empty-label {
+      font-size: 10.5px;
+      color: rgba(251, 247, 240, 0.82);
+      font-weight: 600;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+
+    .btn-multi-pick {
+      flex: 0 0 auto;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold);
+      background: rgba(200, 162, 82, 0.2);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-multi-pick:active { transform: scale(0.98); }
+
+    #candidateSection {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .candidate-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(251, 247, 240, 0.82);
+      margin: 0;
+    }
+    #candidateStrip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cand-item {
+      position: relative;
+      flex: 0 0 64px;
+      width: 64px;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      background: #0e1a2b;
+    }
+    .cand-item.assigned {
+      border-color: var(--gold-bright);
+    }
+    .cand-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cand-item.unassigned img {
+      opacity: 0.48;
+    }
+    .cand-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .cand-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #14263f;
+      border: 2px solid #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .cand-tap-text {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .modal-footer-btns {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .btn-modal-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-pale);
+      background: linear-gradient(90deg, #c8a252 0%, #f4d786 50%, #c8a252 100%);
+      color: #14263f;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-modal-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-modal-secondary {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(229, 199, 122, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #exportPreviewWrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: rgba(0, 0, 0, 0.42);
+      border-radius: 12px;
+      border: 1px solid rgba(200, 162, 82, 0.45);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #exportPreviewImg {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      object-fit: contain;
+      -webkit-touch-callout: default;
+      user-select: auto;
+      -webkit-user-select: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PARKIR SEMENTARA UNTUK SATU ELEMEN <video> STATIK (TANPA display:none & TANPA autoplay) -->
+  <div id="cameraPark" aria-hidden="true">
+    <video
+      id="liveCameraVideo"
+      playsinline
+      webkit-playsinline
+      x5-playsinline
+      muted
+      defaultmuted
+      disablepictureinpicture
+      disableremoteplayback
+      controlslist="nodownload nofullscreen noremoteplayback"
+    ></video>
+  </div>
+
+  <!-- Input fail tersembunyi untuk modal muat naik bernombor -->
+  <input id="singleSlotFileInput" type="file" accept="image/*" class="hidden" />
+  <input id="multiSlotFileInput" type="file" accept="image/*" multiple class="hidden" />
+
+  <!-- ======================================================================
+       BEKAS UTAMA APLIKASI (#appRoot)
+       ====================================================================== -->
+  <div id="appRoot" class="bg-denim-twill">
+
+    <!-- ====================================================================
+         PAGE 1: HALAMAN UTAMA (#landingPage)
+         ==================================================================== -->
+    <section id="landingPage">
+      <div class="stitch-line stitch-left"></div>
+      <div class="stitch-line stitch-right"></div>
+
+      <!-- Reben Denim Atas Kiri -->
+      <svg class="floral-corner ribbon-tl" viewBox="0 0 150 110" fill="none">
+        <path d="M46 46 C20 18, 4 34, 18 56 C28 70, 48 58, 54 50 Z" fill="#23426b" stroke="#c8a252" stroke-width="1.8"/>
+        <path d="M60 44 C88 14, 108 30, 92 54 C82 68, 64 56, 58 48 Z" fill="#1e3a5f" stroke="#c8a252" stroke-width="1.8"/>
+        <path d="M48 52 L30 98 L46 89 L55 100 L61 55 Z" fill="#23426b" stroke="#c8a252" stroke-width="1.2"/>
+        <ellipse cx="55" cy="48" rx="10" ry="9" fill="#284b7a" stroke="#e5c77a" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Bunga Sudut Atas Kanan -->
+      <svg class="floral-corner floral-tr" viewBox="0 0 180 160" fill="none">
+        <path d="M108 12 C132 38, 160 32, 174 78 C142 82, 118 58, 108 12Z" fill="#5e7c64"/>
+        <path d="M84 8 C108 38, 102 68, 122 96 C92 80, 74 48, 84 8Z" fill="#4e6b54"/>
+        <circle cx="128" cy="42" r="22" fill="#8f6548"/>
+        <circle cx="128" cy="42" r="14" fill="#ab8062"/>
+        <circle cx="128" cy="42" r="6" fill="#6f4c34"/>
+        <circle cx="152" cy="80" r="18" fill="#223e68"/>
+        <circle cx="143" cy="75" r="8" fill="#3a6396"/>
+        <circle cx="160" cy="85" r="7" fill="#1e3a5f"/>
+        <circle cx="106" cy="70" r="14" fill="#f8f5ef" stroke="#d8cab7" stroke-width="1.5"/>
+        <circle cx="106" cy="70" r="4.5" fill="#c8a252"/>
+      </svg>
+
+      <!-- Bunga Sudut Bawah Kiri -->
+      <svg class="floral-corner floral-bl" viewBox="0 0 180 160" fill="none">
+        <path d="M22 146 C36 108, 68 98, 86 132 C64 150, 40 152, 22 146Z" fill="#5e7c64"/>
+        <circle cx="56" cy="116" r="21" fill="#8f6548"/>
+        <circle cx="56" cy="116" r="13" fill="#ab8062"/>
+        <circle cx="56" cy="116" r="5.5" fill="#6f4c34"/>
+        <circle cx="34" cy="88" r="17" fill="#223e68"/>
+        <circle cx="43" cy="82" r="7.5" fill="#3a6396"/>
+        <circle cx="88" cy="134" r="13" fill="#f8f5ef" stroke="#d8cab7" stroke-width="1.5"/>
+        <circle cx="88" cy="134" r="4" fill="#c8a252"/>
+      </svg>
+
+      <!-- Kad Jemputan Poster -->
+      <div class="invitation-card">
+        <div class="w-full flex flex-col items-center">
+          <p class="inv-script-sm">Jemputan</p>
+          <div class="inv-divider"><span class="line"></span><span class="star">✦</span><span class="line"></span></div>
+          <p class="inv-tracked">MAJLIS MAKAN</p>
+          <h1 class="inv-hero-title">High Tea</h1>
+          <div class="inv-ribbon-row">
+            <div class="inv-ribbon">BUFFET</div>
+          </div>
+          <svg style="width: clamp(26px, 4.4dvh, 38px); height: clamp(26px, 4.4dvh, 38px); color: #6f4c34; margin-top: 2px;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 28h22v10a11 11 0 0 1-22 0V28z" fill="#f3ece0"/>
+            <path d="M40 31h4a5 5 0 0 1 0 10h-5"/>
+            <path d="M12 49h34"/>
+            <path d="M24 14c0 3 2 4 2 7M31 12c0 3 2 4 2 7" stroke="#c8a252"/>
+          </svg>
+        </div>
+
+        <div class="w-full">
+          <p class="inv-tracked">FAMILY</p>
+          <h2 class="inv-family-name">HAJI MOHD SADRI</h2>
+          <div class="inv-divider" style="width: 82%; margin-top: 5px;"><span class="line"></span><span class="star">❖</span><span class="line"></span></div>
+        </div>
+
+        <div class="inv-details">
+          <div class="inv-detail-col">
+            <span class="inv-detail-label">SABTU</span>
+            <span>26 Disember<br/>2026</span>
+          </div>
+          <div class="inv-detail-col">
+            <span class="inv-detail-label">MASA</span>
+            <span>11.30 Pagi –<br/>4.00 Petang</span>
+          </div>
+          <div class="inv-detail-col">
+            <span class="inv-detail-label">LOKASI</span>
+            <span>Wyndham Bukit Raja, Klang</span>
+          </div>
+        </div>
+
+        <div class="inv-dress-box">
+          <p class="inv-dress-text">Tema Pakaian: Denim Blue, White &amp; Chocolate Nude</p>
+          <div class="swatch-row">
+            <span class="swatch" style="background: #223e68;"></span>
+            <span class="swatch" style="background: #f8f5ef; border-color: #d4c6b2;"></span>
+            <span class="swatch" style="background: #8f6548;"></span>
+          </div>
+        </div>
+
+        <button id="btnStartBooth" type="button" class="btn-start-booth">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
+          <span>Mula Bergambar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 2: PAPARAN PHOTOBOOTH (#boothPage)
+         ==================================================================== -->
+    <section id="boothPage" class="hidden">
+      <!-- BAND 1: Header Atas -->
+      <header id="boothHeader">
+        <button id="btnBackHome" type="button" class="hdr-btn">← Utama</button>
+        <p class="hdr-title">Family Hj. Mohd Sadri</p>
+        <button id="btnFullscreen" type="button" class="hdr-btn gold"><span id="fsLabel">Skrin Penuh</span></button>
+      </header>
+
+      <!-- BAND 2: Pilihan Mod (Auto-Reset Gambar) & Corak Tema (Kekal Gambar) -->
+      <div id="selectorBar">
+        <div class="selector-row">
+          <button type="button" data-mode="single" class="mode-btn active">Potret Tunggal (1)</button>
+          <button type="button" data-mode="strip" class="mode-btn">Jalur Kenangan (3)</button>
+          <button type="button" data-mode="collage" class="mode-btn">Kolaj Keluarga (4)</button>
+        </div>
+        <div class="selector-row">
+          <button type="button" data-theme="zamrud" class="theme-btn active">
+            <span class="theme-dot" style="background: #0b3d2e;"></span><span>Zamrud Emas</span>
+          </button>
+          <button type="button" data-theme="denim" class="theme-btn">
+            <span class="theme-dot" style="background: #1e3a5f;"></span><span>Corak Denim</span>
+          </button>
+          <button type="button" data-theme="delima" class="theme-btn">
+            <span class="theme-dot" style="background: #591122;"></span><span>Delima Warisan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BAND 3: Pentas #frameCluster -->
+      <main id="stage">
+        <div id="frameCluster">
+          <!-- (a) #photoFrame -->
+          <div id="photoFrame" class="theme-zamrud">
+            <svg class="kerawang kerawang-tl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 28V9C3 5.7 5.7 3 9 3H28"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+            </svg>
+            <svg class="kerawang kerawang-tr" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 28V9C3 5.7 5.7 3 9 3H28"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+            </svg>
+            <svg class="kerawang kerawang-bl" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 28V9C3 5.7 5.7 3 9 3H28"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+            </svg>
+            <svg class="kerawang kerawang-br" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 28V9C3 5.7 5.7 3 9 3H28"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+            </svg>
+
+            <div class="frame-inner-border">
+              <div id="frameHeaderText">
+                <h2 class="frame-title">Majlis High-Tea Famili Hj. Sadri.</h2>
+                <p class="frame-subtitle">“Keluarga adalah harta yang tidak perlu kamu cari, kerana keluarga telah tercipta untukmu”</p>
+              </div>
+
+              <div id="slotsContainer">
+                <div id="slotsGrid"></div>
+              </div>
+
+              <div id="frameFooterText">
+                <p class="frame-footer-line gold-shimmer">Wyndham Bukit Raja | 26 Disember 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- (b) #framePrimaryCta — BETUL-BETUL DI BAWAH #photoFrame -->
+          <button id="framePrimaryCta" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+            <span id="primaryCtaLabel">Aktifkan Kamera</span>
+          </button>
+
+          <!-- (c) #frameSecondaryControls -->
+          <div id="frameSecondaryControls">
+            <button id="btnOpenGallery" type="button" class="sec-btn gold">Galeri (0/1)</button>
+            <button id="btnFlipLens" type="button" class="sec-btn">Lensa</button>
+            <button id="btnTimer" type="button" class="sec-btn gold">3s</button>
+            <button id="btnSound" type="button" class="sec-btn" title="Togol Bunyi">🔊</button>
+            <button id="btnSavePng" type="button" class="sec-btn gold">Simpan PNG</button>
+            <button id="btnReset" type="button" class="sec-btn danger">Semula</button>
+          </div>
+        </div>
+
+        <div id="floatingToast" class="hidden"></div>
+      </main>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================
+       MODAL PILIH GAMBAR DARI GALERI (BERNOMBOR 1..N)
+       ====================================================================== -->
+  <div id="galleryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="galleryModalTitle" class="modal-title">Pilih Gambar Dari Galeri</h3>
+        <button id="btnCloseGallery" type="button" class="hdr-btn">Tutup</button>
+      </div>
+
+      <div class="modal-sub-row">
+        <span id="galleryNeedText" class="text-xs font-bold text-[#fbf7f0]">Perlu 1 Gambar</span>
+        <span id="galleryStatusPill" class="status-pill">0 / 1</span>
+      </div>
+
+      <div id="gallerySlotsPreview"></div>
+
+      <button id="btnPickMulti" type="button" class="btn-multi-pick">
+        <span>Pilih Banyak Dari Galeri (Maks 1)</span>
+      </button>
+
+      <div id="candidateSection" class="hidden">
+        <p class="candidate-label">Gambar Pilihan — Ketik untuk susun nombor 1–<span id="candMaxLabel">1</span></p>
+        <div id="candidateStrip"></div>
+      </div>
+
+      <div id="galleryProgressText" class="hidden text-[11px] text-center text-[#e5c77a] font-semibold"></div>
+
+      <div class="modal-footer-btns">
+        <button id="btnApplyGallery" type="button" class="btn-modal-primary" disabled>
+          Terapkan ke Bingkai (0/1)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL SIMPAN KE GALERI TELEFON (PNG HD)
+       ====================================================================== -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Simpan ke Galeri Telefon</h3>
+        <button id="btnCloseExport" type="button" class="hdr-btn">Tutup</button>
+      </div>
+
+      <div id="exportPreviewWrap">
+        <img id="exportPreviewImg" src="" alt="Pratonton PNG HD" />
+      </div>
+
+      <p class="text-[10.5px] text-center m-0 text-[#fbf7f0]/90">
+        Tip: Pada iPhone/Android, tekan &amp; tahan gambar untuk Simpan ke Galeri atau guna butang Kongsi.
+      </p>
+
+      <div class="modal-footer-btns">
+        <button id="btnShareSave" type="button" class="btn-modal-primary">Simpan ke Galeri / Kongsi</button>
+        <button id="btnDownloadPng" type="button" class="btn-modal-secondary">Muat Turun Fail PNG HD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       JAVASCRIPT UTAMA
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const MODES = {
+        single:  { label: 'Potret Tunggal', slots: 1, cols: 1, rows: 1, gap: 0 },
+        strip:   { label: 'Jalur Kenangan', slots: 3, cols: 1, rows: 3, gap: 4 },
+        collage: { label: 'Kolaj Keluarga', slots: 4, cols: 2, rows: 2, gap: 4 }
+      };
+
+      const THEMES = {
+        zamrud: { cssClass: 'theme-zamrud', bg1: '#06261c', bg2: '#0b3d2e', bg3: '#052118', stripe: 'rgba(229,199,122,0.08)', border: '#c8a252', stitch: false },
+        denim:  { cssClass: 'theme-denim',  bg1: '#162e4d', bg2: '#244570', bg3: '#142842', stripe: 'rgba(255,255,255,0.045)', border: '#d9b970', stitch: true },
+        delima: { cssClass: 'theme-delima', bg1: '#3a0913', bg2: '#591122', bg3: '#340811', stripe: 'rgba(229,199,122,0.08)', border: '#c8a252', stitch: false }
+      };
+
+      const TIMER_OPTS = [3, 5, 0];
+      const SAVE_W = 1440;
+      const SAVE_H = 1080;
+
+      const state = {
+        mode: 'single',
+        theme: 'zamrud',
+        photos: [null],
+        activeSlotIndex: 0,
+        retakeMode: false,
+        facingMode: 'user',
+        stream: null,
+        isStarting: false,
+        isTestMode: false,
+        isCountingDown: false,
+        countdownToken: 0,
+        timerIdx: 0,
+        soundOn: true,
+        exportBlob: null,
+        exportFile: null,
+        exportUrl: null,
+        audioCtx: null
+      };
+
+      /* Keadaan sementara untuk Modal Muat Naik Bernombor */
+      const picker = {
+        targetSingleSlot: 0,
+        slots: [],
+        candidates: [],
+        nextCandId: 1,
+        isDecoding: false
+      };
+
+      /* Rujukan DOM */
+      const appRoot           = document.getElementById('appRoot');
+      const landingPage       = document.getElementById('landingPage');
+      const boothPage         = document.getElementById('boothPage');
+      const cameraPark        = document.getElementById('cameraPark');
+      const liveVideo         = document.getElementById('liveCameraVideo');
+      const stage             = document.getElementById('stage');
+      const photoFrame        = document.getElementById('photoFrame');
+      const frameHeaderText   = document.getElementById('frameHeaderText');
+      const frameFooterText   = document.getElementById('frameFooterText');
+      const framePrimaryCta   = document.getElementById('framePrimaryCta');
+      const primaryCtaLabel   = document.getElementById('primaryCtaLabel');
+      const frameSecondary    = document.getElementById('frameSecondaryControls');
+      const slotsGrid         = document.getElementById('slotsGrid');
+      const floatingToast     = document.getElementById('floatingToast');
+      const btnStartBooth     = document.getElementById('btnStartBooth');
+      const btnBackHome       = document.getElementById('btnBackHome');
+      const btnFullscreen     = document.getElementById('btnFullscreen');
+      const fsLabel           = document.getElementById('fsLabel');
+      const btnOpenGallery    = document.getElementById('btnOpenGallery');
+      const btnFlipLens       = document.getElementById('btnFlipLens');
+      const btnTimer          = document.getElementById('btnTimer');
+      const btnSound          = document.getElementById('btnSound');
+      const btnSavePng        = document.getElementById('btnSavePng');
+      const btnReset          = document.getElementById('btnReset');
+
+      const galleryModal        = document.getElementById('galleryModal');
+      const btnCloseGallery     = document.getElementById('btnCloseGallery');
+      const galleryNeedText     = document.getElementById('galleryNeedText');
+      const galleryStatusPill   = document.getElementById('galleryStatusPill');
+      const gallerySlotsPreview = document.getElementById('gallerySlotsPreview');
+      const btnPickMulti        = document.getElementById('btnPickMulti');
+      const candidateSection    = document.getElementById('candidateSection');
+      const candidateStrip      = document.getElementById('candidateStrip');
+      const candMaxLabel        = document.getElementById('candMaxLabel');
+      const galleryProgressText = document.getElementById('galleryProgressText');
+      const btnApplyGallery     = document.getElementById('btnApplyGallery');
+      const singleSlotFileInput = document.getElementById('singleSlotFileInput');
+      const multiSlotFileInput  = document.getElementById('multiSlotFileInput');
+
+      const exportModal       = document.getElementById('exportModal');
+      const exportPreviewImg  = document.getElementById('exportPreviewImg');
+      const btnCloseExport    = document.getElementById('btnCloseExport');
+      const btnShareSave      = document.getElementById('btnShareSave');
+      const btnDownloadPng    = document.getElementById('btnDownloadPng');
+
+      /* ------------------------------------------------------------------
+         UTILITI UMUM
+         ------------------------------------------------------------------ */
+      let toastTimer = null;
+      function showToast(msg) {
+        floatingToast.textContent = msg;
+        floatingToast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => floatingToast.classList.add('hidden'), 2600);
+      }
+
+      function playBeep(freq = 820, dur = 0.08, vol = 0.15) {
+        if (!state.soundOn) return;
+        try {
+          if (!state.audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) state.audioCtx = new Ctx();
+          }
+          if (!state.audioCtx) return;
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = vol;
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start();
+          osc.stop(state.audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function playShutter() {
+        if (!state.soundOn) return;
+        playBeep(1120, 0.05, 0.2);
+        setTimeout(() => playBeep(520, 0.07, 0.15), 50);
+      }
+
+      function safeRevoke(url) {
+        if (url && typeof url === 'string' && url.startsWith('blob:')) {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+        }
+      }
+
+      function revokePhotoAt(idx) {
+        safeRevoke(state.photos[idx]);
+        state.photos[idx] = null;
+      }
+
+      function revokeAllPhotos() {
+        for (let i = 0; i < state.photos.length; i++) {
+          safeRevoke(state.photos[i]);
+        }
+        state.photos = Array(slotCount()).fill(null);
+      }
+
+      function revokeExportUrl() {
+        safeRevoke(state.exportUrl);
+        state.exportUrl = null;
+        state.exportBlob = null;
+        state.exportFile = null;
+      }
+
+      function computeCoverCrop(srcW, srcH, dstW, dstH) {
+        const sr = srcW / srcH;
+        const dr = dstW / dstH;
+        let sx = 0, sy = 0, sw = srcW, sh = srcH;
+        if (sr > dr) {
+          sw = srcH * dr;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / dr;
+          sy = (srcH - sh) / 2;
+        }
+        return { sx, sy, sw, sh };
+      }
+
+      function slotCount() { return MODES[state.mode].slots; }
+      function filledCount() { return state.photos.filter(Boolean).length; }
+      function firstEmptySlot() {
+        for (let i = 0; i < slotCount(); i++) if (!state.photos[i]) return i;
+        return -1;
+      }
+
+      /* ------------------------------------------------------------------
+         fitFrameToViewport() — KEKAL ZERO-SCROLL
+         ------------------------------------------------------------------ */
+      function fitFrameToViewport() {
+        if (boothPage.classList.contains('hidden')) return;
+        const stageRect = stage.getBoundingClientRect();
+        const ctaH = framePrimaryCta.offsetHeight || 42;
+        const secH = frameSecondary.offsetHeight || 34;
+
+        const controlsTotalH = ctaH + secH + 22;
+        const availW = Math.max(180, stageRect.width - 16);
+        const availH = Math.max(140, stageRect.height - controlsTotalH);
+
+        const cfg = MODES[state.mode];
+        const slotsAspect = (cfg.cols * 4) / (cfg.rows * 3);
+        const headerH = frameHeaderText.offsetHeight || 38;
+        const footerH = frameFooterText.offsetHeight || 18;
+        const chromeW = 28;
+        const chromeH = headerH + footerH + 28 + (cfg.gap * Math.max(0, cfg.rows - 1));
+
+        let innerH = availH - chromeH;
+        let innerW = innerH * slotsAspect;
+        if (innerW + chromeW > availW) {
+          innerW = availW - chromeW;
+          innerH = innerW / slotsAspect;
+        }
+
+        innerW = Math.max(100, Math.floor(innerW));
+        innerH = Math.max(75, Math.floor(innerH));
+
+        const frameW = Math.min(availW, innerW + chromeW);
+        const frameH = Math.min(availH, innerH + chromeH);
+
+        photoFrame.style.width = `${Math.floor(frameW)}px`;
+        photoFrame.style.height = `${Math.floor(frameH)}px`;
+
+        const targetCtaW = Math.min(360, Math.max(220, Math.floor(frameW)));
+        framePrimaryCta.style.width = `${targetCtaW}px`;
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          if (!state.isCountingDown) fitFrameToViewport();
+        }).observe(stage);
+      }
+      window.addEventListener('resize', fitFrameToViewport);
+      window.addEventListener('orientationchange', () => setTimeout(fitFrameToViewport, 120));
+
+      /* ------------------------------------------------------------------
+         KESELAMATAN VIDEO ANTI-SKRIN PENUH (iOS & ANDROID)
+         ------------------------------------------------------------------ */
+      function enforceVideoSafety() {
+        liveVideo.playsInline = true;
+        liveVideo.muted = true;
+        liveVideo.defaultMuted = true;
+        liveVideo.controls = false;
+        liveVideo.disablePictureInPicture = true;
+        liveVideo.setAttribute('playsinline', '');
+        liveVideo.setAttribute('webkit-playsinline', '');
+        liveVideo.setAttribute('x5-playsinline', '');
+        liveVideo.setAttribute('x-webkit-airplay', 'deny');
+        liveVideo.setAttribute('muted', '');
+        liveVideo.removeAttribute('controls');
+
+        if (state.facingMode === 'user') liveVideo.classList.add('mirrored');
+        else liveVideo.classList.remove('mirrored');
+      }
+
+      liveVideo.addEventListener('webkitbeginfullscreen', (e) => {
+        e.preventDefault();
+        try {
+          if (typeof liveVideo.webkitExitFullscreen === 'function') liveVideo.webkitExitFullscreen();
+        } catch (_) {}
+      });
+
+      liveVideo.addEventListener('pause', () => {
+        if (state.stream && document.visibilityState === 'visible') {
+          liveVideo.play().catch(() => {});
+        }
+      });
+
+      function parkVideo() {
+        if (liveVideo.parentElement !== cameraPark) {
+          cameraPark.appendChild(liveVideo);
+        }
+      }
+
+      function stopCamera() {
+        if (state.stream) {
+          state.stream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
+          state.stream = null;
+        }
+        liveVideo.srcObject = null;
+        parkVideo();
+      }
+
+      function cancelCountdown() {
+        state.countdownToken++;
+        state.isCountingDown = false;
+        slotsGrid.querySelectorAll('.slot-countdown').forEach((el) => {
+          el.classList.add('hidden');
+          el.innerHTML = '';
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         BINA SEMULA BINGKAI & PETAK FOTO
+         ------------------------------------------------------------------ */
+      function renderFrame() {
+        const cfg = MODES[state.mode];
+        const tCfg = THEMES[state.theme];
+
+        parkVideo();
+
+        photoFrame.classList.remove('theme-zamrud', 'theme-denim', 'theme-delima');
+        photoFrame.classList.add(tCfg.cssClass);
+
+        slotsGrid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+        slotsGrid.style.gridTemplateRows = `repeat(${cfg.rows}, minmax(0, 1fr))`;
+        slotsGrid.style.gap = `${cfg.gap}px`;
+
+        const count = cfg.slots;
+        if (state.photos.length !== count) {
+          state.photos = Array(count).fill(null);
+        }
+
+        const empty = firstEmptySlot();
+        if (state.activeSlotIndex < 0 || state.activeSlotIndex >= count || state.photos[state.activeSlotIndex]) {
+          state.activeSlotIndex = empty !== -1 ? empty : 0;
+          state.retakeMode = false;
+        }
+
+        slotsGrid.innerHTML = '';
+
+        for (let i = 0; i < count; i++) {
+          const hasPhoto = Boolean(state.photos[i]);
+          const isActive = !hasPhoto && i === state.activeSlotIndex;
+
+          const slotEl = document.createElement('div');
+          slotEl.dataset.slotIndex = String(i);
+          slotEl.className = 'slot-media' + (isActive ? ' slot-active-pulse' : '') + (hasPhoto ? ' clickable' : '');
+
+          const numBadge = document.createElement('span');
+          numBadge.className = 'slot-num-badge';
+          numBadge.textContent = String(i + 1);
+          slotEl.appendChild(numBadge);
+
+          if (hasPhoto) {
+            const img = document.createElement('img');
+            img.src = state.photos[i];
+            img.alt = `Foto ${i + 1}`;
+            slotEl.appendChild(img);
+
+            const pill = document.createElement('span');
+            pill.className = 'slot-retake-pill';
+            pill.textContent = 'Ambil Semula';
+            slotEl.appendChild(pill);
+
+            slotEl.addEventListener('click', () => {
+              if (state.isCountingDown) return;
+              revokePhotoAt(i);
+              state.activeSlotIndex = i;
+              state.retakeMode = true;
+              renderFrame();
+              showToast(`Ambil semula Petak #${i + 1}`);
+            });
+          } else if (isActive && state.stream) {
+            slotEl.appendChild(liveVideo);
+            enforceVideoSafety();
+            if (liveVideo.paused) liveVideo.play().catch(() => {});
+          } else if (isActive && state.isTestMode) {
+            const sim = document.createElement('div');
+            sim.className = 'slot-sim-view';
+            sim.innerHTML = `
+              <span style="font-size: 20px; line-height: 1;">📸</span>
+              <span style="font-family: var(--font-serif); font-weight: 700; color: #e5c77a; font-size: 11px; margin-top: 2px;">Mod Ujian Aktif</span>
+            `;
+            slotEl.appendChild(sim);
+          } else {
+            const ph = document.createElement('div');
+            ph.className = 'slot-placeholder';
+            ph.innerHTML = `<span>Petak #${i + 1}</span>`;
+            slotEl.appendChild(ph);
+          }
+
+          const cd = document.createElement('div');
+          cd.className = 'slot-countdown hidden';
+          slotEl.appendChild(cd);
+
+          const fl = document.createElement('div');
+          fl.className = 'slot-flash';
+          slotEl.appendChild(fl);
+
+          slotsGrid.appendChild(slotEl);
+        }
+
+        updateUI();
+        fitFrameToViewport();
+      }
+
+      function updateUI() {
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === state.mode);
+        });
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.theme === state.theme);
+        });
+
+        const total = slotCount();
+        const filled = filledCount();
+        const full = filled >= total;
+        const ready = Boolean(state.stream) || state.isTestMode;
+
+        if (full) {
+          primaryCtaLabel.textContent = 'Simpan PNG HD';
+          framePrimaryCta.classList.add('gold-btn-shimmer');
+        } else if (ready && state.retakeMode) {
+          primaryCtaLabel.textContent = `Ambil Semula Petak #${state.activeSlotIndex + 1}`;
+          framePrimaryCta.classList.remove('gold-btn-shimmer');
+        } else if (ready) {
+          primaryCtaLabel.textContent = total > 1 ? `Ambil Gambar (${filled + 1}/${total})` : 'Ambil Gambar';
+          framePrimaryCta.classList.remove('gold-btn-shimmer');
+        } else {
+          primaryCtaLabel.textContent = 'Aktifkan Kamera';
+          framePrimaryCta.classList.remove('gold-btn-shimmer');
+        }
+
+        btnOpenGallery.textContent = `Galeri (${filled}/${total})`;
+        btnTimer.textContent = TIMER_OPTS[state.timerIdx] === 0 ? 'Segera' : `${TIMER_OPTS[state.timerIdx]}s`;
+        btnSound.textContent = state.soundOn ? '🔊' : '🔇';
+      }
+
+      /* ------------------------------------------------------------------
+         PENUKARAN MOD (AUTO-RESET) & PENUKARAN TEMA (KEKAL GAMBAR)
+         ------------------------------------------------------------------ */
+      function switchShootingMode(newMode) {
+        if (newMode === state.mode || !MODES[newMode]) return;
+
+        cancelCountdown();
+        parkVideo();
+
+        const hadPhotos = filledCount() > 0;
+        revokeAllPhotos();
+
+        state.mode = newMode;
+        state.photos = Array(MODES[newMode].slots).fill(null);
+        state.activeSlotIndex = 0;
+        state.retakeMode = false;
+
+        renderFrame();
+        showToast(
+          hadPhotos
+            ? 'Mod ditukar — gambar sebelumnya direset'
+            : `Mod: ${MODES[newMode].label} (${MODES[newMode].slots} gambar)`
+        );
+      }
+
+      /* ------------------------------------------------------------------
+         KAMERA & MOD UJIAN
+         ------------------------------------------------------------------ */
+      async function startCamera() {
+        if (state.isStarting) return;
+        state.isStarting = true;
+        state.isTestMode = false;
+
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            state.isTestMode = true;
+            renderFrame();
+            showToast('Mod Ujian Aktif (Kamera tidak disokong)');
+            return;
+          }
+
+          stopCamera();
+          const tries = [
+            { video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1920 }, height: { ideal: 1440 }, aspectRatio: { ideal: 4 / 3 } }, audio: false },
+            { video: { facingMode: state.facingMode }, audio: false },
+            { video: true, audio: false }
+          ];
+
+          let stream = null;
+          for (const c of tries) {
+            try {
+              stream = await navigator.mediaDevices.getUserMedia(c);
+              if (stream) break;
+            } catch (_) {}
+          }
+
+          if (!stream) {
+            state.isTestMode = true;
+            renderFrame();
+            showToast('Mod Ujian Aktif (Akses kamera gagal)');
+            return;
+          }
+
+          state.stream = stream;
+          state.activeSlotIndex = firstEmptySlot() !== -1 ? firstEmptySlot() : 0;
+
+          renderFrame();
+          enforceVideoSafety();
+          liveVideo.srcObject = stream;
+          try { await liveVideo.play(); } catch (_) {}
+          showToast(state.facingMode === 'user' ? 'Kamera Hadapan Aktif' : 'Kamera Belakang Aktif');
+        } finally {
+          state.isStarting = false;
+          updateUI();
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         TANGKAP FOTO HD & KIRA DETIK
+         ------------------------------------------------------------------ */
+      async function handlePrimaryAction() {
+        if (state.isCountingDown) return;
+
+        if (filledCount() >= slotCount()) {
+          await exportPngModal();
+          return;
+        }
+
+        if (!state.stream && !state.isTestMode) {
+          await startCamera();
+          return;
+        }
+
+        const delay = TIMER_OPTS[state.timerIdx];
+        const targetSlot = state.activeSlotIndex;
+        const slotEl = slotsGrid.querySelector(`[data-slot-index="${targetSlot}"]`);
+        const cdEl = slotEl ? slotEl.querySelector('.slot-countdown') : null;
+        const myToken = ++state.countdownToken;
+
+        state.isCountingDown = true;
+
+        if (delay > 0 && cdEl) {
+          cdEl.classList.remove('hidden');
+          for (let s = delay; s >= 1; s--) {
+            if (myToken !== state.countdownToken) return;
+            cdEl.innerHTML = `<span class="countdown-num">${s}</span>`;
+            playBeep(820, 0.08, 0.15);
+            await new Promise((r) => setTimeout(r, 900));
+          }
+          if (myToken !== state.countdownToken) return;
+          cdEl.classList.add('hidden');
+          cdEl.innerHTML = '';
+        }
+
+        playShutter();
+        if (slotEl) {
+          const fl = slotEl.querySelector('.slot-flash');
+          if (fl) {
+            fl.classList.remove('flash-active');
+            void fl.offsetWidth;
+            fl.classList.add('flash-active');
+          }
+        }
+
+        const tmp = document.createElement('canvas');
+        tmp.width = SAVE_W;
+        tmp.height = SAVE_H;
+        const ctx = tmp.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        if (state.isTestMode && !state.stream) {
+          const g = ctx.createLinearGradient(0, 0, SAVE_W, SAVE_H);
+          g.addColorStop(0, '#1e3a5f');
+          g.addColorStop(0.5, '#284b7a');
+          g.addColorStop(1, '#142842');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, SAVE_W, SAVE_H);
+          ctx.fillStyle = 'rgba(229,199,122,0.18)';
+          ctx.beginPath(); ctx.arc(340, 270, 150, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(1120, 820, 180, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#e5c77a';
+          ctx.font = 'bold 68px "Playfair Display", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Foto Kenangan #${targetSlot + 1}`, SAVE_W / 2, SAVE_H / 2 - 12);
+          ctx.fillStyle = '#fbf7f0';
+          ctx.font = '32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Mod Ujian — Famili Hj. Mohd Sadri', SAVE_W / 2, SAVE_H / 2 + 44);
+        } else {
+          const vw = liveVideo.videoWidth;
+          const vh = liveVideo.videoHeight;
+          if (!vw || !vh) {
+            tmp.width = 0; tmp.height = 0;
+            state.isCountingDown = false;
+            showToast('Kamera sedang dimuatkan...');
+            return;
+          }
+          const { sx, sy, sw, sh } = computeCoverCrop(vw, vh, SAVE_W, SAVE_H);
+          ctx.save();
+          if (state.facingMode === 'user') {
+            ctx.translate(SAVE_W, 0);
+            ctx.scale(-1, 1);
+          }
+          ctx.drawImage(liveVideo, sx, sy, sw, sh, 0, 0, SAVE_W, SAVE_H);
+          ctx.restore();
+        }
+
+        tmp.toBlob((blob) => {
+          tmp.width = 0; tmp.height = 0;
+          state.isCountingDown = false;
+          if (myToken !== state.countdownToken || !blob) return;
+
+          revokePhotoAt(targetSlot);
+          state.photos[targetSlot] = URL.createObjectURL(blob);
+          state.retakeMode = false;
+
+          const next = firstEmptySlot();
+          if (next !== -1) {
+            state.activeSlotIndex = next;
+          } else {
+            showToast('Semua petak penuh! Tekan Simpan PNG HD.');
+          }
+          renderFrame();
+        }, 'image/jpeg', 0.90);
+      }
+
+      /* ------------------------------------------------------------------
+         MODAL PILIH GAMBAR DARI GALERI (BERNOMBOR 1..N)
+         ------------------------------------------------------------------ */
+      async function decodeFileTo43Blob(file) {
+        const tempUrl = URL.createObjectURL(file);
+        const tmp = document.createElement('canvas');
+        tmp.width = SAVE_W;
+        tmp.height = SAVE_H;
+        try {
+          const img = await new Promise((res, rej) => {
+            const im = new Image();
+            im.onload = () => res(im);
+            im.onerror = rej;
+            im.src = tempUrl;
+          });
+          const ctx = tmp.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          const { sx, sy, sw, sh } = computeCoverCrop(img.naturalWidth, img.naturalHeight, SAVE_W, SAVE_H);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, SAVE_W, SAVE_H);
+          return await new Promise((r) => tmp.toBlob(r, 'image/jpeg', 0.90));
+        } catch (_) {
+          return null;
+        } finally {
+          tmp.width = 0; tmp.height = 0;
+          URL.revokeObjectURL(tempUrl);
+        }
+      }
+
+      function clearPickerState(revokeUrls = true) {
+        if (revokeUrls) {
+          picker.candidates.forEach((c) => safeRevoke(c.url));
+        }
+        picker.candidates = [];
+        picker.slots = [];
+      }
+
+      function getCandidateById(id) {
+        return picker.candidates.find((c) => c.id === id) || null;
+      }
+
+      function openGalleryModal() {
+        clearPickerState(true);
+        const total = slotCount();
+        picker.slots = Array(total).fill(null);
+
+        for (let i = 0; i < total; i++) {
+          if (state.photos[i]) {
+            const id = picker.nextCandId++;
+            picker.candidates.push({ id, blob: null, url: state.photos[i], isExisting: true });
+            picker.slots[i] = id;
+          }
+        }
+
+        renderGalleryModal();
+        galleryModal.classList.remove('hidden');
+      }
+
+      function closeGalleryModal(keepAppliedIds = new Set()) {
+        picker.candidates.forEach((c) => {
+          if (!c.isExisting && !keepAppliedIds.has(c.id)) {
+            safeRevoke(c.url);
+          }
+        });
+        picker.candidates = [];
+        picker.slots = [];
+        galleryProgressText.classList.add('hidden');
+        galleryModal.classList.add('hidden');
+      }
+
+      function renderGalleryModal() {
+        const cfg = MODES[state.mode];
+        const total = cfg.slots;
+        const assignedCount = picker.slots.filter(Boolean).length;
+
+        galleryNeedText.textContent = `Perlu ${total} Gambar (${cfg.label})`;
+        galleryStatusPill.textContent = assignedCount === total ? `${assignedCount} / ${total} Lengkap` : `${assignedCount} / ${total}`;
+        galleryStatusPill.classList.toggle('complete', assignedCount === total);
+
+        btnPickMulti.innerHTML = `<span>Pilih Banyak Dari Galeri (Maks ${total})</span>`;
+        candMaxLabel.textContent = String(total);
+        btnApplyGallery.textContent = `Terapkan ke Bingkai (${assignedCount}/${total})`;
+        btnApplyGallery.disabled = assignedCount === 0 || picker.isDecoding;
+
+        gallerySlotsPreview.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+        gallerySlotsPreview.innerHTML = '';
+
+        for (let i = 0; i < total; i++) {
+          const cid = picker.slots[i];
+          const cand = cid ? getCandidateById(cid) : null;
+
+          const box = document.createElement('div');
+          box.className = 'g-slot' + (cand ? ' filled' : '');
+          if (state.mode === 'strip') box.style.maxHeight = '92px';
+          if (state.mode === 'single') box.style.maxWidth = '280px';
+
+          const badge = document.createElement('span');
+          badge.className = 'g-badge';
+          badge.textContent = String(i + 1);
+          box.appendChild(badge);
+
+          if (cand) {
+            const img = document.createElement('img');
+            img.src = cand.url;
+            img.alt = `Foto #${i + 1}`;
+            box.appendChild(img);
+
+            const clr = document.createElement('button');
+            clr.type = 'button';
+            clr.className = 'g-clear';
+            clr.textContent = 'Kosongkan';
+            clr.addEventListener('click', (e) => {
+              e.stopPropagation();
+              picker.slots[i] = null;
+              renderGalleryModal();
+            });
+            box.appendChild(clr);
+
+            const rep = document.createElement('span');
+            rep.className = 'g-replace-pill';
+            rep.textContent = 'Ganti';
+            box.appendChild(rep);
+          } else {
+            const lbl = document.createElement('span');
+            lbl.className = 'g-empty-label';
+            lbl.textContent = `Ketik untuk pilih Foto #${i + 1}`;
+            box.appendChild(lbl);
+          }
+
+          box.addEventListener('click', () => {
+            if (picker.isDecoding) return;
+            picker.targetSingleSlot = i;
+            singleSlotFileInput.value = '';
+            singleSlotFileInput.click();
+          });
+
+          gallerySlotsPreview.appendChild(box);
+        }
+
+        if (picker.candidates.length > 0) {
+          candidateSection.classList.remove('hidden');
+          candidateStrip.innerHTML = '';
+
+          picker.candidates.forEach((cand) => {
+            const slotIdx = picker.slots.indexOf(cand.id);
+            const isAssigned = slotIdx !== -1;
+
+            const item = document.createElement('div');
+            item.className = 'cand-item ' + (isAssigned ? 'assigned' : 'unassigned');
+
+            const img = document.createElement('img');
+            img.src = cand.url;
+            img.alt = 'Gambar pilihan';
+            item.appendChild(img);
+
+            const overlay = document.createElement('div');
+            overlay.className = 'cand-badge';
+            overlay.innerHTML = isAssigned
+              ? `<span class="cand-num">${slotIdx + 1}</span>`
+              : `<span class="cand-tap-text">Ketik</span>`;
+            item.appendChild(overlay);
+
+            item.addEventListener('click', () => {
+              if (picker.isDecoding) return;
+              if (isAssigned) {
+                picker.slots[slotIdx] = null;
+              } else {
+                const emptyIdx = picker.slots.findIndex((x) => x === null);
+                if (emptyIdx !== -1) {
+                  picker.slots[emptyIdx] = cand.id;
+                } else {
+                  showToast(`Semua ${total} nombor sudah penuh. Ketik satu nombor untuk kosongkan.`);
+                }
+              }
+              renderGalleryModal();
+            });
+
+            candidateStrip.appendChild(item);
+          });
+        } else {
+          candidateSection.classList.add('hidden');
+          candidateStrip.innerHTML = '';
+        }
+      }
+
+      btnOpenGallery.addEventListener('click', openGalleryModal);
+      btnCloseGallery.addEventListener('click', () => closeGalleryModal(new Set()));
+
+      btnPickMulti.addEventListener('click', () => {
+        if (picker.isDecoding) return;
+        multiSlotFileInput.value = '';
+        multiSlotFileInput.click();
+      });
+
+      singleSlotFileInput.addEventListener('change', async (e) => {
+        const file = (e.target.files || [])[0];
+        e.target.value = '';
+        if (!file) return;
+
+        picker.isDecoding = true;
+        galleryProgressText.classList.remove('hidden');
+        galleryProgressText.textContent = `Memproses Foto #${picker.targetSingleSlot + 1}...`;
+        renderGalleryModal();
+
+        const blob = await decodeFileTo43Blob(file);
+        if (blob) {
+          const id = picker.nextCandId++;
+          const url = URL.createObjectURL(blob);
+          picker.candidates.push({ id, blob, url, isExisting: false });
+          picker.slots[picker.targetSingleSlot] = id;
+        }
+
+        picker.isDecoding = false;
+        galleryProgressText.classList.add('hidden');
+        renderGalleryModal();
+      });
+
+      multiSlotFileInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 12);
+        e.target.value = '';
+        if (!files.length) return;
+
+        picker.isDecoding = true;
+        galleryProgressText.classList.remove('hidden');
+        renderGalleryModal();
+
+        for (let idx = 0; idx < files.length; idx++) {
+          galleryProgressText.textContent = `Memproses gambar ${idx + 1} / ${files.length}...`;
+          const blob = await decodeFileTo43Blob(files[idx]);
+          if (blob) {
+            const id = picker.nextCandId++;
+            const url = URL.createObjectURL(blob);
+            picker.candidates.push({ id, blob, url, isExisting: false });
+            const emptyIdx = picker.slots.findIndex((x) => x === null);
+            if (emptyIdx !== -1) {
+              picker.slots[emptyIdx] = id;
+            }
+          }
+        }
+
+        picker.isDecoding = false;
+        galleryProgressText.classList.add('hidden');
+        renderGalleryModal();
+      });
+
+      btnApplyGallery.addEventListener('click', () => {
+        const total = slotCount();
+        const keptCandidateIds = new Set();
+        const newUrls = Array(total).fill(null);
+
+        for (let i = 0; i < total; i++) {
+          const cid = picker.slots[i];
+          if (cid) {
+            const cand = getCandidateById(cid);
+            if (cand) {
+              newUrls[i] = cand.url;
+              keptCandidateIds.add(cid);
+            }
+          }
+        }
+
+        state.photos.forEach((oldUrl) => {
+          if (oldUrl && !newUrls.includes(oldUrl)) safeRevoke(oldUrl);
+        });
+
+        state.photos = newUrls;
+        const nextEmpty = firstEmptySlot();
+        state.activeSlotIndex = nextEmpty !== -1 ? nextEmpty : 0;
+        state.retakeMode = false;
+
+        closeGalleryModal(keptCandidateIds);
+        renderFrame();
+        showToast('Gambar bernombor berjaya diterapkan ke bingkai!');
+      });
+
+      /* ------------------------------------------------------------------
+         EKSPORT PNG HD (SELAMAT iOS <= 3800px TINGGI)
+         ------------------------------------------------------------------ */
+      function drawCornerFiligree(ctx, x, y, rotDeg) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((rotDeg * Math.PI) / 180);
+        ctx.strokeStyle = '#e5c77a';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, 62);
+        ctx.lineTo(0, 14);
+        ctx.quadraticCurveTo(0, 0, 14, 0);
+        ctx.lineTo(62, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#e5c77a';
+        ctx.beginPath();
+        ctx.arc(13, 13, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loadImg(url) {
+        return new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = url;
+        });
+      }
+
+      async function exportPngModal() {
+        if (filledCount() === 0) {
+          showToast('Sila ambil atau muat naik sekurang-kurangnya 1 gambar dahulu');
+          return;
+        }
+
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        } catch (_) {}
+
+        const tCfg = THEMES[state.theme];
+        const W = state.mode === 'strip' ? 1280 : 1800;
+        const H = state.mode === 'strip' ? 3500 : (state.mode === 'collage' ? 1900 : 1920);
+
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, tCfg.bg1);
+        bg.addColorStop(0.5, tCfg.bg2);
+        bg.addColorStop(1, tCfg.bg3);
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = tCfg.stripe;
+        ctx.lineWidth = 4;
+        for (let i = -H; i < W + H; i += 36) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + H, H);
+          ctx.stroke();
+        }
+
+        const pad = state.mode === 'strip' ? 48 : 62;
+        ctx.strokeStyle = tCfg.border;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+
+        ctx.save();
+        if (tCfg.stitch) {
+          ctx.setLineDash([18, 12]);
+          ctx.lineWidth = 4;
+        } else {
+          ctx.lineWidth = 3;
+        }
+        ctx.strokeStyle = 'rgba(229,199,122,0.75)';
+        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+        ctx.restore();
+
+        drawCornerFiligree(ctx, pad + 14, pad + 14, 0);
+        drawCornerFiligree(ctx, W - pad - 14, pad + 14, 90);
+        drawCornerFiligree(ctx, W - pad - 14, H - pad - 14, 180);
+        drawCornerFiligree(ctx, pad + 14, H - pad - 14, 270);
+
+        const titleScale = state.mode === 'strip' ? 0.84 : 1;
+        ctx.textAlign = 'center';
+
+        ctx.fillStyle = '#e5c77a';
+        ctx.font = `bold ${Math.round(64 * titleScale)}px "Playfair Display", Georgia, serif`;
+        ctx.fillText('Majlis High-Tea Famili Hj. Sadri.', W / 2, pad + 106);
+
+        ctx.fillStyle = 'rgba(251,247,240,0.96)';
+        ctx.font = `${Math.round(48 * titleScale)}px "Great Vibes", cursive, serif`;
+        ctx.fillText('“Keluarga adalah harta yang tidak perlu kamu cari, kerana keluarga telah tercipta untukmu”', W / 2, pad + 174, W - pad * 2.5);
+
+        const innerX = pad + 40;
+        const innerW = W - innerX * 2;
+        const startY = pad + 220;
+        const footerH = 130;
+        const availH = H - startY - footerH - pad;
+        const rects = [];
+
+        if (state.mode === 'single') {
+          const pw = innerW;
+          const ph = Math.min(availH, Math.round(pw * 0.75));
+          rects.push({ x: innerX, y: startY + (availH - ph) / 2, w: pw, h: ph });
+        } else if (state.mode === 'strip') {
+          const gap = 32;
+          const ph = Math.floor((availH - gap * 2) / 3);
+          const pw = Math.min(innerW, Math.round(ph * (4 / 3)));
+          const px = (W - pw) / 2;
+          for (let i = 0; i < 3; i++) rects.push({ x: px, y: startY + i * (ph + gap), w: pw, h: ph });
+        } else {
+          const gap = 32;
+          const pw = Math.floor((innerW - gap) / 2);
+          const ph = Math.round(pw * 0.75);
+          const py0 = startY + (availH - (ph * 2 + gap)) / 2;
+          for (let r = 0; r < 2; r++) {
+            for (let col = 0; col < 2; col++) {
+              rects.push({ x: innerX + col * (pw + gap), y: py0 + r * (ph + gap), w: pw, h: ph });
+            }
+          }
+        }
+
+        for (let i = 0; i < rects.length; i++) {
+          const rc = rects[i];
+          ctx.fillStyle = '#0e1a2b';
+          ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
+          if (state.photos[i]) {
+            try {
+              const img = await loadImg(state.photos[i]);
+              const { sx, sy, sw, sh } = computeCoverCrop(img.naturalWidth, img.naturalHeight, rc.w, rc.h);
+              ctx.drawImage(img, sx, sy, sw, sh, rc.x, rc.y, rc.w, rc.h);
+            } catch (_) {}
+          }
+          ctx.strokeStyle = '#d4af37';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(rc.x, rc.y, rc.w, rc.h);
+        }
+
+        const fg = ctx.createLinearGradient(W * 0.25, 0, W * 0.75, 0);
+        fg.addColorStop(0, '#c8a252');
+        fg.addColorStop(0.5, '#fff0bd');
+        fg.addColorStop(1, '#c8a252');
+        ctx.fillStyle = fg;
+        ctx.font = `bold ${Math.round(40 * titleScale)}px "Playfair Display", Georgia, serif`;
+        ctx.fillText('WYNDHAM BUKIT RAJA  |  26 DISEMBER 2026', W / 2, H - pad - 48);
+
+        const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+        c.width = 0; c.height = 0;
+        if (!blob) return;
+
+        revokeExportUrl();
+        state.exportBlob = blob;
+        state.exportFile = new File([blob], 'Majlis-HighTea-HjMohdSadri.png', { type: 'image/png' });
+        state.exportUrl = URL.createObjectURL(blob);
+        exportPreviewImg.src = state.exportUrl;
+        exportModal.classList.remove('hidden');
+      }
+
+      /* ------------------------------------------------------------------
+         ACARA BUTANG & SKRIN PENUH
+         ------------------------------------------------------------------ */
+      btnStartBooth.addEventListener('click', () => {
+        landingPage.classList.add('hidden');
+        boothPage.classList.remove('hidden');
+        renderFrame();
+      });
+
+      btnBackHome.addEventListener('click', () => {
+        cancelCountdown();
+        stopCamera();
+        state.isTestMode = false;
+        boothPage.classList.add('hidden');
+        landingPage.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchShootingMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.theme;
+          renderFrame();
+        });
+      });
+
+      framePrimaryCta.addEventListener('click', handlePrimaryAction);
+      btnSavePng.addEventListener('click', exportPngModal);
+
+      btnFlipLens.addEventListener('click', async () => {
+        if (state.isCountingDown) return;
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        enforceVideoSafety();
+        if (state.stream) await startCamera();
+        else showToast(state.facingMode === 'user' ? 'Lensa Hadapan' : 'Lensa Belakang');
+      });
+
+      btnTimer.addEventListener('click', () => {
+        state.timerIdx = (state.timerIdx + 1) % TIMER_OPTS.length;
+        updateUI();
+        const t = TIMER_OPTS[state.timerIdx];
+        showToast(t === 0 ? 'Kira Detik: Segera' : `Kira Detik: ${t} Saat`);
+      });
+
+      btnSound.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        updateUI();
+      });
+
+      btnReset.addEventListener('click', () => {
+        cancelCountdown();
+        revokeAllPhotos();
+        state.activeSlotIndex = 0;
+        state.retakeMode = false;
+        renderFrame();
+        showToast('Sesi dimulakan semula');
+      });
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      btnFullscreen.addEventListener('click', async () => {
+        if (isIOS) {
+          const on = appRoot.classList.toggle('ios-focus-mode');
+          fsLabel.textContent = on ? 'Keluar' : 'Skrin Penuh';
+          setTimeout(fitFrameToViewport, 80);
+          return;
+        }
+        try {
+          if (!document.fullscreenElement) await appRoot.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (_) {
+          appRoot.classList.toggle('ios-focus-mode');
+        }
+      });
+
+      function resumeVideo() {
+        if (state.stream && liveVideo.paused && document.visibilityState === 'visible') {
+          liveVideo.play().catch(() => {});
+        }
+      }
+      document.addEventListener('fullscreenchange', () => {
+        fsLabel.textContent = document.fullscreenElement ? 'Keluar' : 'Skrin Penuh';
+        setTimeout(fitFrameToViewport, 80);
+        resumeVideo();
+      });
+      document.addEventListener('webkitfullscreenchange', resumeVideo);
+      document.addEventListener('webkitendfullscreen', resumeVideo);
+      document.addEventListener('visibilitychange', resumeVideo);
+
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.code === 'Space' &&
+          !boothPage.classList.contains('hidden') &&
+          galleryModal.classList.contains('hidden') &&
+          exportModal.classList.contains('hidden')
+        ) {
+          e.preventDefault();
+          handlePrimaryAction();
+        }
+      });
+
+      btnCloseExport.addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        exportPreviewImg.src = '';
+        revokeExportUrl();
+      });
+
+      btnShareSave.addEventListener('click', async () => {
+        if (!state.exportFile) return;
+        try {
+          if (navigator.canShare && navigator.canShare({ files: [state.exportFile] })) {
+            await navigator.share({ files: [state.exportFile], title: 'Majlis High-Tea Famili Hj. Mohd Sadri' });
+          } else {
+            showToast('Guna Muat Turun Fail PNG HD di bawah.');
+          }
+        } catch (_) {}
+      });
+
+      btnDownloadPng.addEventListener('click', () => {
+        if (!state.exportUrl) return;
+        const a = document.createElement('a');
+        a.href = state.exportUrl;
+        a.download = 'Majlis-HighTea-HjMohdSadri.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Fail PNG HD dimuat turun!');
+      });
+
+      window.addEventListener('beforeunload', () => {
+        stopCamera();
+        revokeAllPhotos();
+        revokeExportUrl();
+      });
+    })();
+  </script>
+</body>
+</html>
